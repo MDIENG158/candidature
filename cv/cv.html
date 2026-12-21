@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>CV Mohamed DIENG, élève-ingénieur IA et données</title>
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400..700&family=Schibsted+Grotesk:wght@400..800&display=swap" rel="stylesheet">
+<style>
+  @page { size: A4; margin: 0; }
+  :root { --encre: #14213a; --gris: #56607a; --filet: #c9d0dc; --papier: #eef1f5; --lien: #2f4fc9; --t: "Schibsted Grotesk", Arial, sans-serif; --s: "Literata", Georgia, serif; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body { width: 210mm; height: 297mm; color: var(--encre); font: 400 8.6pt/1.42 var(--s); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .page { padding: 11mm 12mm 9mm; display: grid; grid-template-columns: minmax(0, 1fr) 55mm; gap: 0 8mm; height: 100%; }
+  header { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2mm 8mm; align-items: end; padding-bottom: 4mm; margin-bottom: 4.5mm; border-bottom: 1.5px solid var(--encre); }
+  h1 { font: 800 27pt/0.95 var(--t); letter-spacing: -.035em; margin: 0 0 2mm; }
+  .titre { font: 650 11pt/1.3 var(--t); margin: 0; letter-spacing: -.01em; }
+  .contact { font: 500 8.2pt/1.55 var(--t); text-align: right; margin: 0; }
+  .contact a { color: var(--encre); text-decoration: none; }
+  .dispo { grid-column: 1 / -1; display: flex; gap: 6mm; margin: 1mm 0 0; font: 500 8.4pt/1.3 var(--t); }
+  .dispo span { white-space: nowrap; background: var(--papier); border: 1px solid var(--filet); border-radius: 99px; padding: 1.2mm 3mm; }
+  .dispo b { font-weight: 700; }
+  h2 { font: 750 10pt/1.2 var(--t); letter-spacing: -.01em; margin: 0 0 2mm; padding-bottom: 1mm; border-bottom: 1px solid var(--filet); }
+  section { margin-bottom: 4mm; }
+  .profil { margin: 0; }
+  h3 { font: 700 9pt/1.25 var(--t); margin: 0; }
+  .ligne { display: flex; justify-content: space-between; gap: 4mm; align-items: baseline; }
+  .date { font: 500 8pt/1.2 var(--t); color: var(--gris); white-space: nowrap; }
+  .lieu { font: 500 8pt/1.3 var(--t); color: var(--gris); margin: .3mm 0 1.2mm; }
+  ul { margin: 0; padding-left: 3.6mm; }
+  li { margin-bottom: .9mm; }
+  li::marker { color: var(--gris); }
+  li b { font-weight: 650; }
+  .projet { margin-bottom: 2.4mm; }
+  .projet p { margin: .4mm 0 0; }
+  .outils { font: 500 7.6pt/1.35 var(--t); color: var(--gris); margin: .6mm 0 0; }
+  aside h2 { margin-top: 0; }
+  .groupe { margin-bottom: 2.6mm; }
+  .groupe h3 { font-size: 8.2pt; margin-bottom: .8mm; }
+  .groupe p { margin: 0; font: 500 8pt/1.45 var(--t); }
+  .groupe b { font-weight: 700; }
+  .cle { font: 500 7.4pt/1.35 var(--t); color: var(--gris); margin: 0 0 2.4mm; }
+  .formation h3 { font-size: 8.6pt; }
+  .formation p { margin: .3mm 0 2mm; font-size: 8.2pt; }
+  .pied { font: 500 7.6pt/1.4 var(--t); color: var(--gris); margin: 0; }
+  .pied a { color: var(--lien); }
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <div>
+      <h1>Mohamed DIENG</h1>
+      <p class="titre">Élève-ingénieur IA et données, UTC Compiègne, diplôme&nbsp;en&nbsp;2027</p>
+    </div>
+    <p class="contact">
+      mouhameddieng416@gmail.com<br>
+      07 45 07 82 92, Île-de-France<br>
+      <a href="https://www.linkedin.com/in/mohamed-dieng-9a7aa5303">linkedin.com/in/mohamed-dieng-9a7aa5303</a><br>
+      <a href="https://github.com/MDIENG158">github.com/MDIENG158</a><br>
+      <a href="https://mdieng158.github.io/candidature/">mdieng158.github.io/candidature</a>
+    </p>
+    <p class="dispo">
+      <span><b>Stage de fin d'études</b> : 6 mois dès février 2027</span>
+      <span><b>CDI</b> : dès le diplôme, en 2027</span>
+      <span><b>Mobilité</b> : toute la France</span>
+    </p>
+  </header>
+
+  <main>
+    <section>
+      <h2>Profil</h2>
+      <p class="profil">Élève-ingénieur en dernière année, filière intelligence artificielle et données. Je construis des pipelines de données, des assistants RAG et des API, et je les mets en production pour des équipes qui ne programment pas. Six mois de stage : quatre outils livrés et deux migrations en production.</p>
+    </section>
+
+    <section>
+      <h2>Expérience</h2>
+      <div class="ligne"><h3>Stagiaire ingénieur SIG et données</h3><span class="date">février à juillet 2026</span></div>
+      <p class="lieu">Parc naturel régional Oise-Pays de France (PNROPF), Orry-la-Ville</p>
+      <ul>
+        <li><b>Assistant documentaire RAG 100 % local</b> sur 380 PDF de la charte du Parc : API FastAPI, embeddings sentence-transformers, index FAISS et ChromaDB, sélection des passages par MMR, génération avec Ollama (llama3.2), sources citées sous chaque réponse.</li>
+        <li><b>Pipeline LiDAR IGN HD sur 1 428 dalles (280 Go)</b> : modèles de terrain et de surface, ombrage multidirectionnel, mosaïque. Parallélisation sur 8 cœurs (de 62 s à 9 s par dalle, ×6,9). RMSE de 15 à 25 cm face à la BD ALTI 5 m. Interface Streamlit dans Docker.</li>
+        <li><b>Migration PostgreSQL 9.6 vers 15 sur plus de 20 bases</b> pour 4 parcs naturels régionaux d'Île-de-France, moins d'une heure de coupure (pg_dump, pg_restore, FME, DBeaver). Fonctions PL/pgSQL de traçabilité et de code INSEE par intersection spatiale.</li>
+        <li><b>Pipeline INSEE</b> : API Mélodi (SDMX) vers PostgreSQL, plus de 60 fiches communales PDF générées en moins de 3 minutes, exécutable Windows pour les non-développeurs.</li>
+        <li><b>Mise en service</b> : application web FastAPI de saisie des études (Nginx, systemd), migration GeoServer 2.20.1 vers 2.27.0 (Java 17), Matomo sur GeoNature-Atlas, correction d'un reverse proxy Apache, widget Vue.js sur Geotrek-rando.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Projets</h2>
+      <div class="projet">
+        <div class="ligne"><h3>Maintenance prédictive, pipeline MLOps</h3><span class="date">2024</span></div>
+        <p>Prédiction de pannes machine sur AI4I 2020 par Random Forest (F1 de 0,94). Expériences suivies avec MLflow, modèle servi par une API FastAPI, déploiement Docker.</p>
+        <p class="outils">Python, scikit-learn, MLflow, FastAPI, Docker</p>
+      </div>
+      <div class="projet">
+        <div class="ligne"><h3>Détection de fraude bancaire</h3><span class="date">2024</span></div>
+        <p>284 000 transactions très déséquilibrées : XGBoost et SMOTE, validation croisée, AUC-ROC de 0,98, modèle exposé par une API FastAPI.</p>
+        <p class="outils">Python, XGBoost, imbalanced-learn, scikit-learn, FastAPI</p>
+      </div>
+      <div class="projet">
+        <div class="ligne"><h3>Détection de maladies des plantes</h3><span class="date">2024</span></div>
+        <p>Réseau de neurones convolutif par transfer learning sur PlantVillage (38 classes), avec augmentation de données.</p>
+        <p class="outils">Python, TensorFlow, Keras</p>
+      </div>
+    </section>
+  </main>
+
+  <aside>
+    <section>
+      <h2>Compétences</h2>
+      <p class="cle">En gras : utilisé en production pendant le stage.</p>
+      <div class="groupe"><h3>IA générative et RAG</h3><p><b>RAG, sentence-transformers, FAISS, ChromaDB, Ollama, MMR</b></p></div>
+      <div class="groupe"><h3>Machine learning et MLOps</h3><p>scikit-learn, XGBoost, TensorFlow, Keras, imbalanced-learn, MLflow</p></div>
+      <div class="groupe"><h3>Données et bases</h3><p><b>Python, SQL, PostgreSQL, PL/pgSQL, PostGIS, FME</b>, pandas, MongoDB, PySpark (notions)</p></div>
+      <div class="groupe"><h3>API et développement</h3><p><b>FastAPI, Streamlit, Vue.js, PyInstaller</b>, JavaScript, Node.js, Express.js, Git, Bash</p></div>
+      <div class="groupe"><h3>Infrastructure</h3><p><b>Docker, Linux, Nginx, systemd, Apache</b></p></div>
+      <div class="groupe"><h3>Géospatial et visualisation</h3><p><b>QGIS, GeoServer, PDAL, GDAL, rasterio, laspy, matplotlib, Matomo</b>, Power BI (notions)</p></div>
+    </section>
+
+    <section class="formation">
+      <h2>Formation</h2>
+      <div class="ligne"><h3>UTC Compiègne</h3><span class="date">2024 à 2027</span></div>
+      <p>Diplôme d'ingénieur, filière intelligence artificielle et données : machine learning, deep learning, statistiques, traitement du signal.</p>
+      <div class="ligne"><h3>Classe préparatoire PSI</h3><span class="date">2022 à 2024</span></div>
+      <p>Physique et sciences de l'ingénieur.</p>
+    </section>
+
+    <section>
+      <h2>Langues</h2>
+      <p class="pied" style="color:var(--encre);font-size:8pt">Français : langue maternelle<br>Anglais : B2</p>
+    </section>
+
+    <p class="pied">Détails, chiffres et recherche par compétence sur <a href="https://mdieng158.github.io/candidature/">mon portfolio</a>.</p>
+  </aside>
+</div>
+</body>
+</html>
