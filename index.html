@@ -26,7 +26,7 @@
   <div class="cadre barre-interne">
     <a class="nom" href="#">Mohamed Dieng</a>
     <nav aria-label="Navigation principale">
-      <a href="#stage">Stage</a>
+      <a href="#stage">Expérience</a>
       <a href="#projets">Projets</a>
       <a href="#competences">Compétences</a>
       <a href="#contact">Contact</a>
@@ -37,14 +37,32 @@
 
 <main id="contenu">
   <section class="ouverture cadre" aria-labelledby="titre">
-    <h1 id="titre">Je cherche un stage de fin d'études en IA et données, puis un CDI une fois diplômé.</h1>
-    <p class="presentation">Mohamed Dieng, élève-ingénieur en dernière année à l'UTC Compiègne, filière intelligence artificielle et données. Pendant mon stage au Parc naturel régional Oise-Pays de France, j'ai livré un assistant documentaire, un pipeline LiDAR et deux migrations en production, utilisés par des équipes qui ne programment pas.</p>
-    <dl class="faits">
-      <div><dt>Stage de fin d'études</dt><dd>Février 2027, six mois</dd></div>
-      <div><dt>CDI</dt><dd>Après le diplôme, en 2027</dd></div>
-      <div><dt>Lieu</dt><dd>Partout en France</dd></div>
-      <div><dt>Domaines</dt><dd>IA générative, data engineering, machine learning</dd></div>
-    </dl>
+    <p class="statut"><span class="pastille" aria-hidden="true"></span>Disponible en stage dès février 2027, puis en CDI</p>
+    <h1 id="titre">Mohamed Dieng</h1>
+    <p class="role">Élève-ingénieur en IA et données. Je construis des pipelines de données, des assistants RAG et des API, puis je les mets en production pour des équipes qui ne programment pas.</p>
+    <p class="presentation">Dernière année à l'UTC Compiègne, filière intelligence artificielle et données. Six mois de stage au Parc naturel régional Oise-Pays de France, où j'ai livré quatre outils pensés pour tourner sans moi.</p>
+
+    <div class="offres">
+      <div class="offre">
+        <p class="offre-titre">Stage de fin d'études</p>
+        <p>Six mois, à partir de février 2027.</p>
+      </div>
+      <div class="offre">
+        <p class="offre-titre">CDI</p>
+        <p>Dès l'obtention de mon diplôme d'ingénieur, en 2027.</p>
+      </div>
+      <div class="offre discret">
+        <p class="offre-titre">Où et sur quoi</p>
+        <p>Partout en France. IA générative, data engineering, machine learning.</p>
+      </div>
+    </div>
+
+    <p class="actions">
+      <a class="bouton" href="#contact" data-u="mouhameddieng416" data-d="gmail.com">Écrire un e-mail</a>
+      <a class="bouton secondaire" href="cv_mohamed_dieng_stage_pfe_2027.pdf">Télécharger le CV</a>
+      <a href="https://www.linkedin.com/in/mohamed-dieng-9a7aa5303" rel="noopener noreferrer">LinkedIn</a>
+      <a href="https://github.com/MDIENG158" rel="noopener noreferrer">GitHub</a>
+    </p>
 
     <div class="recherche" id="recherche">
       <form class="question" role="search" id="formulaire">
@@ -68,7 +86,7 @@
 
   <section id="stage" class="bloc cadre" aria-labelledby="titre-stage">
     <div class="entete">
-      <h2 id="titre-stage">Stage ingénieur SIG et données</h2>
+      <h2 id="titre-stage">Expérience&nbsp;: stage ingénieur SIG et données</h2>
       <p class="contexte">Parc naturel régional Oise-Pays de France, Orry-la-Ville. Février à juillet 2026.</p>
     </div>
 
@@ -162,15 +180,93 @@
   <section id="competences" class="bloc cadre" aria-labelledby="titre-competences">
     <div class="entete">
       <h2 id="titre-competences">Compétences</h2>
-      <p class="contexte">Celles que j'ai utilisées en production sont en gras.</p>
+      <p class="contexte">Cliquez sur une compétence pour voir où je l'ai utilisée.</p>
+      <ul class="legende">
+        <li><span class="niveau production" aria-hidden="true"></span>En production, pendant le stage</li>
+        <li><span class="niveau projet" aria-hidden="true"></span>En projet</li>
+        <li><span class="niveau notions" aria-hidden="true"></span>Notions</li>
+      </ul>
     </div>
-    <dl class="pile" data-source="Compétences">
-      <div><dt>IA générative et ML</dt><dd data-p><b>RAG</b>, <b>sentence-transformers</b>, <b>FAISS</b>, <b>ChromaDB</b>, <b>Ollama</b>, scikit-learn, XGBoost, TensorFlow, Keras, MLflow</dd></div>
-      <div><dt>Données</dt><dd data-p><b>Python</b>, <b>SQL</b>, <b>PostgreSQL</b>, <b>PL/pgSQL</b>, <b>PostGIS</b>, pandas, <b>FME</b>, MongoDB, PySpark (notions)</dd></div>
-      <div><dt>Mise en service</dt><dd data-p><b>FastAPI</b>, <b>Docker</b>, <b>Nginx</b>, <b>systemd</b>, Apache, Linux, Git, Streamlit, Bash</dd></div>
-      <div><dt>Géospatial</dt><dd data-p><b>PDAL</b>, <b>GDAL</b>, <b>rasterio</b>, <b>QGIS</b>, <b>GeoServer</b></dd></div>
-      <div><dt>Langues</dt><dd data-p>Français, langue maternelle. Anglais, niveau B2.</dd></div>
-    </dl>
+    <div class="groupes" data-source="Compétences">
+      <div class="groupe">
+        <h3>IA générative et RAG</h3>
+        <ul class="puces" data-p>
+          <li><button type="button" class="competence production" data-q="RAG" title="RAG, utilisé en production">RAG<span class="sr"> (utilisé en production)</span></button></li>
+          <li><button type="button" class="competence production" data-q="sentence-transformers" title="sentence-transformers, utilisé en production">sentence-transformers<span class="sr"> (utilisé en production)</span></button></li>
+          <li><button type="button" class="competence production" data-q="FAISS" title="FAISS, utilisé en production">FAISS<span class="sr"> (utilisé en production)</span></button></li>
+          <li><button type="button" class="competence production" data-q="ChromaDB" title="ChromaDB, utilisé en production">ChromaDB<span class="sr"> (utilisé en production)</span></button></li>
+          <li><button type="button" class="competence production" data-q="Ollama" title="Ollama, utilisé en production">Ollama<span class="sr"> (utilisé en production)</span></button></li>
+          <li><button type="button" class="competence production" data-q="MMR" title="MMR, utilisé en production">MMR<span class="sr"> (utilisé en production)</span></button></li>
+        </ul>
+      </div>
+      <div class="groupe">
+        <h3>Machine learning et MLOps</h3>
+        <ul class="puces" data-p>
+          <li><button type="button" class="competence projet" data-q="scikit-learn" title="scikit-learn, utilisé en projet">scikit-learn<span class="sr"> (utilisé en projet)</span></button></li>
+          <li><button type="button" class="competence projet" data-q="XGBoost" title="XGBoost, utilisé en projet">XGBoost<span class="sr"> (utilisé en projet)</span></button></li>
+          <li><button type="button" class="competence projet" data-q="TensorFlow" title="TensorFlow, utilisé en projet">TensorFlow<span class="sr"> (utilisé en projet)</span></button></li>
+          <li><button type="button" class="competence projet" data-q="Keras" title="Keras, utilisé en projet">Keras<span class="sr"> (utilisé en projet)</span></button></li>
+          <li><button type="button" class="competence projet" data-q="imbalanced-learn" title="imbalanced-learn, utilisé en projet">imbalanced-learn<span class="sr"> (utilisé en projet)</span></button></li>
+          <li><button type="button" class="competence projet" data-q="MLflow" title="MLflow, utilisé en projet">MLflow<span class="sr"> (utilisé en projet)</span></button></li>
+        </ul>
+      </div>
+      <div class="groupe">
+        <h3>Données et bases</h3>
+        <ul class="puces" data-p>
+          <li><button type="button" class="competence production" data-q="Python" title="Python, utilisé en production">Python<span class="sr"> (utilisé en production)</span></button></li>
+          <li><button type="button" class="competence production" data-q="SQL" title="SQL, utilisé en production">SQL<span class="sr"> (utilisé en production)</span></button></li>
+          <li><button type="button" class="competence production" data-q="PostgreSQL" title="PostgreSQL, utilisé en production">PostgreSQL<span class="sr"> (utilisé en production)</span></button></li>
+          <li><button type="button" class="competence production" data-q="PL/pgSQL" title="PL/pgSQL, utilisé en production">PL/pgSQL<span class="sr"> (utilisé en production)</span></button></li>
+          <li><button type="button" class="competence production" data-q="PostGIS" title="PostGIS, utilisé en production">PostGIS<span class="sr"> (utilisé en production)</span></button></li>
+          <li><button type="button" class="competence production" data-q="FME" title="FME, utilisé en production">FME<span class="sr"> (utilisé en production)</span></button></li>
+          <li><button type="button" class="competence projet" data-q="pandas" title="pandas, utilisé en projet">pandas<span class="sr"> (utilisé en projet)</span></button></li>
+          <li><button type="button" class="competence projet" data-q="MongoDB" title="MongoDB, utilisé en projet">MongoDB<span class="sr"> (utilisé en projet)</span></button></li>
+          <li><button type="button" class="competence notions" data-q="PySpark" title="PySpark, notions">PySpark<span class="sr"> (notions)</span></button></li>
+        </ul>
+      </div>
+      <div class="groupe">
+        <h3>API et développement</h3>
+        <ul class="puces" data-p>
+          <li><button type="button" class="competence production" data-q="FastAPI" title="FastAPI, utilisé en production">FastAPI<span class="sr"> (utilisé en production)</span></button></li>
+          <li><button type="button" class="competence production" data-q="Streamlit" title="Streamlit, utilisé en production">Streamlit<span class="sr"> (utilisé en production)</span></button></li>
+          <li><button type="button" class="competence production" data-q="Vue.js" title="Vue.js, utilisé en production">Vue.js<span class="sr"> (utilisé en production)</span></button></li>
+          <li><button type="button" class="competence production" data-q="PyInstaller" title="PyInstaller, utilisé en production">PyInstaller<span class="sr"> (utilisé en production)</span></button></li>
+          <li><button type="button" class="competence projet" data-q="JavaScript" title="JavaScript, utilisé en projet">JavaScript<span class="sr"> (utilisé en projet)</span></button></li>
+          <li><button type="button" class="competence projet" data-q="Node.js" title="Node.js, utilisé en projet">Node.js<span class="sr"> (utilisé en projet)</span></button></li>
+          <li><button type="button" class="competence projet" data-q="Express.js" title="Express.js, utilisé en projet">Express.js<span class="sr"> (utilisé en projet)</span></button></li>
+          <li><button type="button" class="competence projet" data-q="Git" title="Git, utilisé en projet">Git<span class="sr"> (utilisé en projet)</span></button></li>
+          <li><button type="button" class="competence projet" data-q="Bash" title="Bash, utilisé en projet">Bash<span class="sr"> (utilisé en projet)</span></button></li>
+        </ul>
+      </div>
+      <div class="groupe">
+        <h3>Infrastructure</h3>
+        <ul class="puces" data-p>
+          <li><button type="button" class="competence production" data-q="Docker" title="Docker, utilisé en production">Docker<span class="sr"> (utilisé en production)</span></button></li>
+          <li><button type="button" class="competence production" data-q="Linux" title="Linux, utilisé en production">Linux<span class="sr"> (utilisé en production)</span></button></li>
+          <li><button type="button" class="competence production" data-q="Nginx" title="Nginx, utilisé en production">Nginx<span class="sr"> (utilisé en production)</span></button></li>
+          <li><button type="button" class="competence production" data-q="systemd" title="systemd, utilisé en production">systemd<span class="sr"> (utilisé en production)</span></button></li>
+          <li><button type="button" class="competence production" data-q="Apache" title="Apache, utilisé en production">Apache<span class="sr"> (utilisé en production)</span></button></li>
+        </ul>
+      </div>
+      <div class="groupe">
+        <h3>Géospatial et visualisation</h3>
+        <ul class="puces" data-p>
+          <li><button type="button" class="competence production" data-q="QGIS" title="QGIS, utilisé en production">QGIS<span class="sr"> (utilisé en production)</span></button></li>
+          <li><button type="button" class="competence production" data-q="GeoServer" title="GeoServer, utilisé en production">GeoServer<span class="sr"> (utilisé en production)</span></button></li>
+          <li><button type="button" class="competence production" data-q="PDAL" title="PDAL, utilisé en production">PDAL<span class="sr"> (utilisé en production)</span></button></li>
+          <li><button type="button" class="competence production" data-q="GDAL" title="GDAL, utilisé en production">GDAL<span class="sr"> (utilisé en production)</span></button></li>
+          <li><button type="button" class="competence production" data-q="rasterio" title="rasterio, utilisé en production">rasterio<span class="sr"> (utilisé en production)</span></button></li>
+          <li><button type="button" class="competence production" data-q="laspy" title="laspy, utilisé en production">laspy<span class="sr"> (utilisé en production)</span></button></li>
+          <li><button type="button" class="competence production" data-q="matplotlib" title="matplotlib, utilisé en production">matplotlib<span class="sr"> (utilisé en production)</span></button></li>
+          <li><button type="button" class="competence production" data-q="Matomo" title="Matomo, utilisé en production">Matomo<span class="sr"> (utilisé en production)</span></button></li>
+          <li><button type="button" class="competence notions" data-q="Power BI" title="Power BI, notions">Power BI<span class="sr"> (notions)</span></button></li>
+        </ul>
+      </div>
+      <div class="groupe">
+        <h3>Langues</h3>
+        <p data-p>Français, langue maternelle. Anglais, niveau B2 : documentation et échanges techniques.</p>
+      </div>
+    </div>
   </section>
 
   <section id="parcours" class="bloc cadre" aria-labelledby="titre-parcours">
@@ -185,7 +281,7 @@
 
   <section id="contact" class="fin" aria-labelledby="titre-contact">
     <div class="cadre">
-      <h2 id="titre-contact">Un stage en février 2027 ou un CDI après mon diplôme&nbsp;? Écrivez-moi, je réponds vite.</h2>
+      <h2 id="titre-contact">Stage en février 2027 ou CDI après le diplôme&nbsp;: écrivez-moi, je réponds vite.</h2>
       <a class="courriel" href="https://www.linkedin.com/in/mohamed-dieng-9a7aa5303" rel="noopener noreferrer" data-u="mouhameddieng416" data-d="gmail.com" data-affiche>Me contacter sur LinkedIn</a>
       <p class="liens">
         <a href="cv_mohamed_dieng_stage_pfe_2027.pdf">Télécharger le CV en PDF</a>
