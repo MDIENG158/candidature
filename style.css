@@ -187,3 +187,15 @@ h3 { font: 680 clamp(1.2rem, 2.2vw, 1.5rem)/1.25 var(--titre); letter-spacing: -
   .offre + .offre { border-left: 0; border-top: 1px solid var(--filet); }
 }
 .projet .code { font: 600 .95rem/1.4 var(--titre); margin: .2rem 0 0; }
+
+/* projets regroupés : UTC, personnels, en cours */
+.sous-titre { font: 700 1.15rem/1.3 var(--titre); color: var(--gris); margin: 3rem 0 1.4rem; }
+.entete + .sous-titre { margin-top: 0; }
+.projet h4 { font: 680 1.2rem/1.25 var(--titre); letter-spacing: -.012em; margin: 0 0 .2rem; text-wrap: balance; }
+.projet ul { margin: 0 0 .8rem; padding-left: 1.15rem; }
+.projet li { margin-bottom: .4rem; }
+.projet.large { grid-column: 1 / -1; max-width: 50rem; }
+.note-cours { max-width: var(--mesure); color: var(--gris); margin: -.6rem 0 1.4rem; font-size: 1rem; }
+.competence.cours { background: var(--papier); border-color: var(--filet); }
+.niveau.cours { background: var(--papier); border-color: var(--filet); }
+.projet h4 + p:not(.resultat) { margin-top: .6rem; }

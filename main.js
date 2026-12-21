@@ -47,7 +47,8 @@
     pipeline: ['pipeline', 'chaine'],
     etl: ['pipeline', 'fme', 'api'],
     utilisateurs: ['agents', 'collegues', 'equipe', 'programment'],
-    autonomie: ['agents', 'collegues', 'programment']
+    autonomie: ['agents', 'collegues', 'programment'],
+    reseaux: ['systemes', 'informatiques', 'nginx', 'apache', 'proxy']
   };
 
   var equivalencesNorm = {};

@@ -152,29 +152,75 @@
 
   <section id="projets" class="bloc cadre" aria-labelledby="titre-projets">
     <div class="entete">
-      <h2 id="titre-projets">Projets personnels</h2>
-      <p class="contexte">Machine learning, 2024. Le code est sur <a href="https://github.com/MDIENG158" rel="noopener noreferrer">mon GitHub</a>.</p>
+      <h2 id="titre-projets">Projets</h2>
+      <p class="contexte">Projets de cours et de recherche à l'UTC, projets personnels, et deux projets en cours.</p>
     </div>
 
+    <h3 class="sous-titre">À l'UTC</h3>
+    <div class="projets">
+      <article class="projet large" id="ia03" data-source="Ontologie et RAG, IA03">
+        <h4>Ontologie de veille sur le RAG, raisonnement et requêtes</h4>
+        <p class="resultat">49 classes, 6 règles</p>
+        <p data-p>Projet d'équipe du cours IA03 (web sémantique), automne 2026. Une ontologie OWL qui décrit des outils, des documents, des sources et leurs constats sur le RAG, peuplée par script puis interrogée en SPARQL.</p>
+        <ul>
+          <li data-p>Raisonneurs HermiT (cohérence) et Pellet (inférences), six règles SWRL : par exemple, une tendance est confirmée si au moins deux sources indépendantes la soutiennent.</li>
+          <li data-p>14 questions de compétence en SPARQL, avec la provenance de chaque constat (document, page, section).</li>
+          <li data-p>Cinq tests négatifs automatisés : une donnée qui contredit un axiome rend l'ontologie incohérente, et le raisonneur le détecte.</li>
+          <li data-p>Comparaison avec un RAG classique (recherche lexicale, dense et hybride) sur le même corpus.</li>
+        </ul>
+        <p class="outils" data-p>OWL, RDF, SPARQL, SWRL, Protégé, owlready2, rdflib, Python</p>
+      </article>
+      <article class="projet" id="tx" data-source="Pipeline RAG mémoriel, recherche">
+        <h4>Pipeline RAG mémoriel</h4>
+        <p class="resultat">Recherche</p>
+        <p data-p>Projet de recherche (TX) au laboratoire Heudiasyc de l'UTC, sur la mémoire des agents fondés sur des LLM.</p>
+        <p class="outils" data-p>RAG, agents LLM, Python</p>
+      </article>
+      <article class="projet" id="ia04" data-source="Systèmes multi-agents, IA04">
+        <h4>Tournoi d'agents autonomes</h4>
+        <p class="resultat">Q-learning</p>
+        <p data-p>Cours IA04 : agents qui communiquent entre eux, programmés en Go, et une stratégie d'apprentissage par renforcement pour un tournoi d'agents.</p>
+        <p class="outils" data-p>Go, systèmes multi-agents, Q-learning</p>
+      </article>
+    </div>
+
+    <h3 class="sous-titre">Personnels</h3>
     <div class="projets">
       <article class="projet" id="maintenance" data-source="Maintenance prédictive, projet">
-        <h3>Maintenance prédictive</h3>
+        <h4>Maintenance prédictive</h4>
         <p class="resultat">F1 de 0,94</p>
         <p data-p>Random Forest qui prédit les pannes de machines sur le jeu AI4I 2020. Expériences suivies avec MLflow, modèle servi par une API FastAPI dans Docker.</p>
         <p class="outils" data-p>scikit-learn, MLflow, FastAPI, Docker</p>
         <p class="code"><a href="https://github.com/MDIENG158/predictive-maintenance" rel="noopener noreferrer">Voir le code</a></p>
       </article>
       <article class="projet" id="fraude" data-source="Détection de fraude, projet">
-        <h3>Détection de fraude bancaire</h3>
+        <h4>Détection de fraude bancaire</h4>
         <p class="resultat">AUC-ROC de 0,98</p>
         <p data-p>284 000 transactions très déséquilibrées : XGBoost et SMOTE, validation croisée, modèle exposé par une API FastAPI.</p>
         <p class="outils" data-p>XGBoost, imbalanced-learn, scikit-learn, FastAPI</p>
       </article>
       <article class="projet" id="plantes" data-source="Maladies des plantes, projet">
-        <h3>Maladies des plantes</h3>
+        <h4>Maladies des plantes</h4>
         <p class="resultat">38 classes</p>
         <p data-p>Réseau de neurones convolutif par transfer learning sur PlantVillage, avec augmentation de données.</p>
         <p class="outils" data-p>TensorFlow, Keras</p>
+      </article>
+    </div>
+
+    <h3 class="sous-titre">En cours</h3>
+    <p class="note-cours">Projets menés comme des missions de conseil simulées, avec un client fictif et des sprints d'une semaine. Ils n'ont pas encore de résultats chiffrés : je les ajouterai une fois mesurés.</p>
+    <div class="projets">
+      <article class="projet" id="skydoc" data-source="SkyDoc, en cours">
+        <h4>SkyDoc, copilote documentaire pour la maintenance aéronautique</h4>
+        <p data-p>RAG qui répond aux techniciens à partir des manuels, en citant ses sources, sur un serveur local à un seul GPU. Recherche hybride (BM25 et vecteurs) avec reranking, refus quand aucune source n'est trouvée, vérification automatique des chiffres cités.</p>
+        <p data-p>Protocole d'évaluation : 80 questions de référence, recall@5, fidélité des réponses, taux de refus, temps de réponse.</p>
+        <p class="outils" data-p>RAG, BM25, embeddings, reranking, LLM local, évaluation</p>
+      </article>
+      <article class="projet" id="skystream" data-source="SkyStream, en cours">
+        <h4>SkyStream, plateforme de données sur le trafic aérien</h4>
+        <p data-p>Ingestion en temps réel des positions d'avions (ADS-B, OpenSky) au-dessus du nord de l'Île-de-France, enrichies par la météo, les aéroports et les communes, pour compter les survols, détecter les circuits d'attente et estimer les émissions de CO2.</p>
+        <p data-p>Objectifs fixés : position visible en moins de 60 s, 30 jours d'historique requêtables en SQL, tests de qualité des données, intégration continue.</p>
+        <p class="outils" data-p>Python, streaming, PostGIS, dbt, Docker, intégration continue</p>
       </article>
     </div>
   </section>
@@ -186,6 +232,7 @@
       <ul class="legende">
         <li><span class="niveau production" aria-hidden="true"></span>En production, pendant le stage</li>
         <li><span class="niveau projet" aria-hidden="true"></span>En projet</li>
+        <li><span class="niveau cours" aria-hidden="true"></span>Vu en cours</li>
         <li><span class="niveau notions" aria-hidden="true"></span>Notions</li>
       </ul>
     </div>
@@ -210,6 +257,7 @@
           <li><button type="button" class="competence projet" data-q="Keras" title="Keras, utilisé en projet">Keras<span class="sr"> (utilisé en projet)</span></button></li>
           <li><button type="button" class="competence projet" data-q="imbalanced-learn" title="imbalanced-learn, utilisé en projet">imbalanced-learn<span class="sr"> (utilisé en projet)</span></button></li>
           <li><button type="button" class="competence projet" data-q="MLflow" title="MLflow, utilisé en projet">MLflow<span class="sr"> (utilisé en projet)</span></button></li>
+          <li><button type="button" class="competence projet" data-q="Q-learning" title="Q-learning, utilisé en projet">Q-learning<span class="sr"> (utilisé en projet)</span></button></li>
         </ul>
       </div>
       <div class="groupe">
@@ -238,6 +286,7 @@
           <li><button type="button" class="competence projet" data-q="Express.js" title="Express.js, utilisé en projet">Express.js<span class="sr"> (utilisé en projet)</span></button></li>
           <li><button type="button" class="competence projet" data-q="Git" title="Git, utilisé en projet">Git<span class="sr"> (utilisé en projet)</span></button></li>
           <li><button type="button" class="competence projet" data-q="Bash" title="Bash, utilisé en projet">Bash<span class="sr"> (utilisé en projet)</span></button></li>
+          <li><button type="button" class="competence projet" data-q="Go" title="Go, utilisé en projet">Go<span class="sr"> (utilisé en projet)</span></button></li>
         </ul>
       </div>
       <div class="groupe">
@@ -248,6 +297,8 @@
           <li><button type="button" class="competence production" data-q="Nginx" title="Nginx, utilisé en production">Nginx<span class="sr"> (utilisé en production)</span></button></li>
           <li><button type="button" class="competence production" data-q="systemd" title="systemd, utilisé en production">systemd<span class="sr"> (utilisé en production)</span></button></li>
           <li><button type="button" class="competence production" data-q="Apache" title="Apache, utilisé en production">Apache<span class="sr"> (utilisé en production)</span></button></li>
+          <li><button type="button" class="competence cours" data-q="Réseaux" title="Réseaux, vu en cours">Réseaux<span class="sr"> (vu en cours)</span></button></li>
+          <li><button type="button" class="competence cours" data-q="Systèmes" title="Systèmes, vu en cours">Systèmes<span class="sr"> (vu en cours)</span></button></li>
         </ul>
       </div>
       <div class="groupe">
@@ -265,8 +316,21 @@
         </ul>
       </div>
       <div class="groupe">
+        <h3>Web sémantique et agents</h3>
+        <ul class="puces" data-p>
+          <li><button type="button" class="competence projet" data-q="OWL" title="OWL, utilisé en projet">OWL<span class="sr"> (utilisé en projet)</span></button></li>
+          <li><button type="button" class="competence projet" data-q="RDF" title="RDF, utilisé en projet">RDF<span class="sr"> (utilisé en projet)</span></button></li>
+          <li><button type="button" class="competence projet" data-q="SPARQL" title="SPARQL, utilisé en projet">SPARQL<span class="sr"> (utilisé en projet)</span></button></li>
+          <li><button type="button" class="competence projet" data-q="SWRL" title="SWRL, utilisé en projet">SWRL<span class="sr"> (utilisé en projet)</span></button></li>
+          <li><button type="button" class="competence projet" data-q="Protégé" title="Protégé, utilisé en projet">Protégé<span class="sr"> (utilisé en projet)</span></button></li>
+          <li><button type="button" class="competence projet" data-q="owlready2" title="owlready2, utilisé en projet">owlready2<span class="sr"> (utilisé en projet)</span></button></li>
+          <li><button type="button" class="competence projet" data-q="rdflib" title="rdflib, utilisé en projet">rdflib<span class="sr"> (utilisé en projet)</span></button></li>
+          <li><button type="button" class="competence projet" data-q="systèmes multi-agents" title="systèmes multi-agents, utilisé en projet">systèmes multi-agents<span class="sr"> (utilisé en projet)</span></button></li>
+        </ul>
+      </div>
+      <div class="groupe">
         <h3>Langues</h3>
-        <p data-p>Français, langue maternelle. Anglais, niveau B2 : documentation et échanges techniques.</p>
+        <p data-p>Français : C2, langue maternelle. Anglais : B2, documentation et échanges techniques.</p>
       </div>
     </div>
   </section>
@@ -276,7 +340,7 @@
       <h2 id="titre-parcours">Formation</h2>
     </div>
     <ol class="parcours" data-source="Formation">
-      <li><span class="annees">2024 à 2027</span><span data-p>Diplôme d'ingénieur, UTC Compiègne, filière intelligence artificielle et données : machine learning, deep learning, statistiques, traitement du signal.</span></li>
+      <li><span class="annees">2024 à 2027</span><span data-p>Diplôme d'ingénieur, UTC Compiègne, filière intelligence artificielle et données : machine learning, deep learning, statistiques, traitement du signal, bases de données, réseaux et systèmes informatiques.</span></li>
       <li><span class="annees">2022 à 2024</span><span data-p>Classe préparatoire PSI, physique et sciences de l'ingénieur.</span></li>
     </ol>
   </section>
