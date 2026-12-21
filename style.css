@@ -186,3 +186,4 @@ h3 { font: 680 clamp(1.2rem, 2.2vw, 1.5rem)/1.25 var(--titre); letter-spacing: -
   .offres { grid-template-columns: 1fr; }
   .offre + .offre { border-left: 0; border-top: 1px solid var(--filet); }
 }
+.projet .code { font: 600 .95rem/1.4 var(--titre); margin: .2rem 0 0; }
