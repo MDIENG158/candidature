@@ -1,0 +1,49 @@
+@import "tailwindcss";
+@import "@fontsource-variable/mona-sans/wdth.css";
+
+/* Un bleu dominant, et une couleur par projet, la même du flux d'ouverture jusqu'aux détails. */
+@theme {
+  --color-*: initial;
+  --color-papier: #ffffff;
+  --color-encre: #12143a;
+  --color-bleu: #2233c9;
+  --color-brume: #e9ebfc;
+  --color-gris: #53567a;
+  --color-filet: #c9cce6;
+  --color-corail: #ff8a6b;
+  --color-soleil: #ffcb45;
+  --color-rose: #ff9fcb;
+  --color-menthe: #6fdcb5;
+  --color-ciel: #86cdfb;
+  --color-lilas: #c5b3ff;
+  --font-sans: "Mona Sans Variable", "Helvetica Neue", Arial, sans-serif;
+  --breakpoint-xs: 26rem;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+  body { @apply bg-papier text-encre text-[1.0625rem] leading-relaxed antialiased; }
+  h1, h2, h3 { font-stretch: 112%; text-wrap: balance; }
+  button { cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--color-bleu); outline-offset: 3px; border-radius: 2px; }
+  .sombre :focus-visible { outline-color: var(--color-soleil); }
+  ::selection { background: var(--color-soleil); color: var(--color-encre); }
+  summary::-webkit-details-marker { display: none; }
+}
+@utility cadre { width: min(76rem, 100% - 2.5rem); margin-inline: auto; }
+@utility lien { @apply underline decoration-1 underline-offset-4 hover:text-bleu hover:decoration-2; }
+
+.cible { background: var(--color-soleil); box-shadow: 0 0 0 5px var(--color-soleil); }
+.cible-fin { background: transparent; box-shadow: 0 0 0 5px transparent; transition: background 1.2s, box-shadow 1.2s; }
+
+/* les rubans se remplissent une fois, de la source au livrable */
+.ruban { animation: remplir 1.4s cubic-bezier(.4, 0, .2, 1) both; }
+@keyframes remplir { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+.grains { stroke-dasharray: 0 22; animation: couler .7s linear 6; }
+@keyframes couler { from { stroke-dashoffset: 22; } to { stroke-dashoffset: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, ::before, ::after { transition: none !important; animation: none !important; }
+}
+@media print { .sans-impression { display: none; } }

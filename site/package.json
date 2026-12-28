@@ -1,0 +1,22 @@
+{
+  "name": "portfolio-mohamed-dieng",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build && vite build --ssr src/entree-serveur.jsx --outDir .ssr && node scripts/prerendu.js",
+    "test": "node --test",
+    "publier": "npm test && npm run build && node scripts/publier.js"
+  },
+  "dependencies": {
+    "@fontsource-variable/mona-sans": "^6.0.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@vitejs/plugin-react": "^6.4.0",
+    "tailwindcss": "^4.3.5",
+    "vite": "^8.4.6"
+  }
+}
