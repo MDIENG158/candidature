@@ -3,5 +3,8 @@ import { readFileSync, writeFileSync, rmSync } from 'node:fs';
 const { rendre } = await import('../.ssr/entree-serveur.js');
 const page = readFileSync('dist/index.html', 'utf8');
 if (!page.includes('<!--app-->')) throw new Error('Repère <!--app--> absent de dist/index.html');
-writeFileSync('dist/index.html', page.replace('<!--app-->', () => rendre()));
+/* Le rendu serveur écrit les images en /assets/ : en relatif, elles marchent aussi sous /candidature/ (GitHub Pages). */
+const html = page.replace('<!--app-->', () => rendre().replaceAll('"/assets/', '"./assets/'));
+if (/(src|srcset|href)="\/(?!\/)/i.test(html)) throw new Error('Chemin absolu dans dist/index.html : il casserait sur GitHub Pages');
+writeFileSync('dist/index.html', html);
 rmSync('.ssr', { recursive: true });
