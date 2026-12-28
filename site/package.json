@@ -9,6 +9,7 @@
     "publier": "npm test && npm run build && node scripts/publier.js"
   },
   "dependencies": {
+    "@fontsource-variable/anybody": "^6.0.1",
     "@fontsource-variable/mona-sans": "^6.0.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"

@@ -1,46 +1,74 @@
 @import "tailwindcss";
+@import "@fontsource-variable/anybody/wdth.css";
 @import "@fontsource-variable/mona-sans/wdth.css";
 
-/* Un bleu dominant, et une couleur par projet, la même du flux d'ouverture jusqu'aux détails. */
+/* Jaune safran et lie-de-vin. Le rouge ne sert qu'à une chose : signaler un projet personnel ou de cours. */
 @theme {
   --color-*: initial;
   --color-papier: #ffffff;
-  --color-encre: #12143a;
-  --color-bleu: #2233c9;
-  --color-brume: #e9ebfc;
-  --color-gris: #53567a;
-  --color-filet: #c9cce6;
-  --color-corail: #ff8a6b;
-  --color-soleil: #ffcb45;
-  --color-rose: #ff9fcb;
-  --color-menthe: #6fdcb5;
-  --color-ciel: #86cdfb;
-  --color-lilas: #c5b3ff;
+  --color-encre: #430a26;
+  --color-safran: #ffc21f;
+  --color-ombre: #eaa900;
+  --color-rouge: #cf1237;
+  --color-brume: #f6edf1;
+  --color-gris: #714b5d;
+  --color-filet: #dcc8d1;
   --font-sans: "Mona Sans Variable", "Helvetica Neue", Arial, sans-serif;
-  --breakpoint-xs: 26rem;
+  --font-titre: "Anybody Variable", "Mona Sans Variable", Arial, sans-serif;
 }
 
 @layer base {
   html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
   body { @apply bg-papier text-encre text-[1.0625rem] leading-relaxed antialiased; }
-  h1, h2, h3 { font-stretch: 112%; text-wrap: balance; }
-  button { cursor: pointer; }
-  :focus-visible { outline: 3px solid var(--color-bleu); outline-offset: 3px; border-radius: 2px; }
-  .sombre :focus-visible { outline-color: var(--color-soleil); }
-  ::selection { background: var(--color-soleil); color: var(--color-encre); }
+  h1, h2, h3 { font-family: var(--font-titre); text-wrap: balance; }
+  h1, h2 { font-stretch: 118%; font-weight: 850; }
+  h3 { font-stretch: 105%; font-weight: 750; }
+  button, select { cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--color-rouge); outline-offset: 3px; }
+  .fond-safran :focus-visible { outline-color: var(--color-encre); }
+  .sombre :focus-visible { outline-color: var(--color-safran); }
+  ::selection { background: var(--color-encre); color: var(--color-safran); }
   summary::-webkit-details-marker { display: none; }
 }
-@utility cadre { width: min(76rem, 100% - 2.5rem); margin-inline: auto; }
-@utility lien { @apply underline decoration-1 underline-offset-4 hover:text-bleu hover:decoration-2; }
+@utility cadre { width: min(84rem, 100% - 2.5rem); margin-inline: auto; @variant lg { width: min(84rem, 100% - 5rem); } }
+@utility lien { @apply underline decoration-2 underline-offset-4 hover:decoration-4; }
 
-.cible { background: var(--color-soleil); box-shadow: 0 0 0 5px var(--color-soleil); }
+/* La matrice : un vrai tableau, 48 colonnes de même largeur. */
+.matrice {
+  width: 100%; table-layout: fixed; border-collapse: collapse; font-stretch: 80%;
+  & .col-nom { width: 7.9rem; }
+  & .col-resultat { width: 9.6rem; }
+  & th, & td { padding: 0; text-align: left; }
+  & tbody tr { height: 1.6rem; border-bottom: 1px solid var(--color-ombre); }
+  & tbody td { height: 1.6rem; padding: 1.5px 1px 0.5px; }
+  & button { position: relative; white-space: nowrap; }
+  & tbody button { width: 100%; padding: 0 .4rem 0 0; text-align: left; font-size: .9375rem; line-height: 1.5rem; }
+  & thead th { vertical-align: bottom; height: 8.4rem; }
+  & thead button { display: flex; align-items: center; width: 100%; height: 8.4rem; padding: .35rem 0; writing-mode: vertical-rl; transform: rotate(180deg); font-size: .84rem; font-weight: 550; }
+  & button:hover { text-decoration: underline; text-underline-offset: 3px; }
+  & button[aria-pressed="true"] { background: var(--color-encre); color: var(--color-safran); }
+  & tbody button[aria-pressed="true"] { padding-left: .4rem; }
+  & .resultat { padding-left: .6rem; font-size: .9375rem; line-height: 1.5rem; white-space: nowrap; font-weight: 600; }
+  & .resultat span { display: inline-block; }
+}
+.case { position: relative; display: block; height: 100%; cursor: pointer; animation: paraitre .25s .2s both; }
+.case-pale { background: var(--color-ombre); }
+@keyframes paraitre { from { opacity: 0; } }
+
+@media (width < 80rem) { .matrice .resultat, .matrice .col-resultat { display: none; } }
+/* sur petit écran, chaque projet devient une bande de 48 cases sous son nom */
+@media (width < 64rem) {
+  .matrice, .matrice tbody { display: block; }
+  .matrice thead, .matrice colgroup { display: none; }
+  .matrice tbody tr { display: grid; grid-template-columns: repeat(48, minmax(0, 1fr)); height: auto; padding-bottom: .5rem; }
+  .matrice tbody th { grid-column: 1 / 25; }
+  .matrice tbody button { width: auto; min-height: 2.25rem; padding-right: .5rem; font-size: 1rem; }
+  .matrice tbody td { height: 1.15rem; padding: 0 .5px; }
+  .matrice tbody td.resultat { display: block; grid-row: 1; grid-column: 25 / 49; height: auto; padding: 0; line-height: 2.25rem; text-align: right; }
+}
+
+.cible { background: var(--color-safran); box-shadow: 0 0 0 5px var(--color-safran); }
 .cible-fin { background: transparent; box-shadow: 0 0 0 5px transparent; transition: background 1.2s, box-shadow 1.2s; }
-
-/* les rubans se remplissent une fois, de la source au livrable */
-.ruban { animation: remplir 1.4s cubic-bezier(.4, 0, .2, 1) both; }
-@keyframes remplir { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
-.grains { stroke-dasharray: 0 22; animation: couler .7s linear 6; }
-@keyframes couler { from { stroke-dashoffset: 22; } to { stroke-dashoffset: 0; } }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

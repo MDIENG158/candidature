@@ -21,4 +21,6 @@ npm run publier    # tests, construction, puis copie à la racine du dépôt
 
 La page est pré-rendue en HTML : elle se lit sans JavaScript. La recherche (BM25) tourne dans le navigateur. Un test vérifie que chaque compétence cliquable est montrée par un passage de la page.
 
-Le schéma d'ouverture est décrit dans `site/src/flux.js`.
+La matrice d'ouverture est décrite dans `site/src/matrice.js` : une ligne par projet, une colonne par compétence. Les cases sont calculées à partir des textes. Ajouter une compétence demande d'ajuster le nombre de colonnes mobiles dans `site/src/style.css` (un test le signale).
+
+Les exigences visuelles et la direction retenue sont dans `site/docs/exigences-visuelles.md`.
