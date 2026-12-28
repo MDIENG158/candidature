@@ -21,6 +21,6 @@ npm run publier    # tests, construction, puis copie à la racine du dépôt
 
 La page est pré-rendue en HTML : elle se lit sans JavaScript. La recherche (BM25) tourne dans le navigateur. Un test vérifie que chaque compétence cliquable est montrée par un passage de la page.
 
-La matrice d'ouverture est décrite dans `site/src/matrice.js` : une ligne par projet, une colonne par compétence. Les cases sont calculées à partir des textes. Ajouter une compétence demande d'ajuster le nombre de colonnes mobiles dans `site/src/style.css` (un test le signale).
+L'ouverture est une scène 3D (`site/src/scene.js`, avec three.js), chargée après le texte par `site/src/Scene.jsx`. Une image fixe la remplace sans WebGL, sans JavaScript ou en mouvement réduit. Si la scène change, régénérer ces images avec `site/scripts/image-scene.js` (nécessite Playwright), puis relancer `npm run publier`. Les résultats annoncés sous l'ouverture sont dans `site/src/realisations.js`.
 
 Les exigences visuelles et la direction retenue sont dans `site/docs/exigences-visuelles.md`.

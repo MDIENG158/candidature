@@ -1,77 +1,72 @@
 @import "tailwindcss";
-@import "@fontsource-variable/anybody/wdth.css";
-@import "@fontsource-variable/mona-sans/wdth.css";
+@import "@fontsource/gloock/latin-400.css";
+@import "@fontsource/gloock/latin-ext-400.css";
+@import "@fontsource-variable/figtree/wght.css";
 
-/* Jaune safran et lie-de-vin. Le rouge ne sert qu'à une chose : signaler un projet personnel ou de cours. */
+/* La nuit, et une lampe. L'ambre désigne toujours la même chose : ce qui a été trouvé, éclairé, livré. */
 @theme {
   --color-*: initial;
+  --color-nuit: #1c0609;
+  --color-vin: #3a0d14;
+  --color-encre: #2a0a0e;
   --color-papier: #ffffff;
-  --color-encre: #430a26;
-  --color-safran: #ffc21f;
-  --color-ombre: #eaa900;
-  --color-rouge: #cf1237;
-  --color-brume: #f6edf1;
-  --color-gris: #714b5d;
-  --color-filet: #dcc8d1;
-  --font-sans: "Mona Sans Variable", "Helvetica Neue", Arial, sans-serif;
-  --font-titre: "Anybody Variable", "Mona Sans Variable", Arial, sans-serif;
+  --color-rose: #f6e6e9;
+  --color-ambre: #ffb469;
+  --color-gris: #73494f;
+  --color-brume: #e3c3bb;
+  --color-filet: #dcc3c7;
+  --font-sans: "Figtree Variable", "Helvetica Neue", Arial, sans-serif;
+  --font-titre: "Gloock", "Times New Roman", serif;
 }
 
 @layer base {
-  html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+  html { scroll-behavior: smooth; scroll-padding-top: 5.5rem; }
   body { @apply bg-papier text-encre text-[1.0625rem] leading-relaxed antialiased; }
-  h1, h2, h3 { font-family: var(--font-titre); text-wrap: balance; }
-  h1, h2 { font-stretch: 118%; font-weight: 850; }
-  h3 { font-stretch: 105%; font-weight: 750; }
-  button, select { cursor: pointer; }
-  :focus-visible { outline: 3px solid var(--color-rouge); outline-offset: 3px; }
-  .fond-safran :focus-visible { outline-color: var(--color-encre); }
-  .sombre :focus-visible { outline-color: var(--color-safran); }
-  ::selection { background: var(--color-encre); color: var(--color-safran); }
+  h1, h2, h3 { font-family: var(--font-titre); font-weight: 400; text-wrap: balance; letter-spacing: -.012em; }
+  p, li { text-wrap: pretty; }
+  button { cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--color-encre); outline-offset: 3px; }
+  .sombre :focus-visible { outline-color: var(--color-ambre); }
+  .sombre .feuille :focus-visible { outline-color: var(--color-encre); }
+  ::selection { background: var(--color-ambre); color: var(--color-encre); }
   summary::-webkit-details-marker { display: none; }
 }
-@utility cadre { width: min(84rem, 100% - 2.5rem); margin-inline: auto; @variant lg { width: min(84rem, 100% - 5rem); } }
-@utility lien { @apply underline decoration-2 underline-offset-4 hover:decoration-4; }
+@utility cadre { width: min(80rem, 100% - 2.5rem); margin-inline: auto; @variant lg { width: min(80rem, 100% - 5rem); } }
+@utility lien { @apply underline decoration-1 underline-offset-4 hover:decoration-2; }
+@utility titre-section { @apply font-titre text-[2.6rem] leading-[1.02] lg:text-[4.25rem]; }
 
-/* La matrice : un vrai tableau, 48 colonnes de même largeur. */
-.matrice {
-  width: 100%; table-layout: fixed; border-collapse: collapse; font-stretch: 80%;
-  & .col-nom { width: 7.9rem; }
-  & .col-resultat { width: 9.6rem; }
-  & th, & td { padding: 0; text-align: left; }
-  & tbody tr { height: 1.6rem; border-bottom: 1px solid var(--color-ombre); }
-  & tbody td { height: 1.6rem; padding: 1.5px 1px 0.5px; }
-  & button { position: relative; white-space: nowrap; }
-  & tbody button { width: 100%; padding: 0 .4rem 0 0; text-align: left; font-size: .9375rem; line-height: 1.5rem; }
-  & thead th { vertical-align: bottom; height: 8.4rem; }
-  & thead button { display: flex; align-items: center; width: 100%; height: 8.4rem; padding: .35rem 0; writing-mode: vertical-rl; transform: rotate(180deg); font-size: .84rem; font-weight: 550; }
-  & button:hover { text-decoration: underline; text-underline-offset: 3px; }
-  & button[aria-pressed="true"] { background: var(--color-encre); color: var(--color-safran); }
-  & tbody button[aria-pressed="true"] { padding-left: .4rem; }
-  & .resultat { padding-left: .6rem; font-size: .9375rem; line-height: 1.5rem; white-space: nowrap; font-weight: 600; }
-  & .resultat span { display: inline-block; }
-}
-.case { position: relative; display: block; height: 100%; cursor: pointer; animation: paraitre .25s .2s both; }
-.case-pale { background: var(--color-ombre); }
-@keyframes paraitre { from { opacity: 0; } }
-
-@media (width < 80rem) { .matrice .resultat, .matrice .col-resultat { display: none; } }
-/* sur petit écran, chaque projet devient une bande de 48 cases sous son nom */
-@media (width < 64rem) {
-  .matrice, .matrice tbody { display: block; }
-  .matrice thead, .matrice colgroup { display: none; }
-  .matrice tbody tr { display: grid; grid-template-columns: repeat(48, minmax(0, 1fr)); height: auto; padding-bottom: .5rem; }
-  .matrice tbody th { grid-column: 1 / 25; }
-  .matrice tbody button { width: auto; min-height: 2.25rem; padding-right: .5rem; font-size: 1rem; }
-  .matrice tbody td { height: 1.15rem; padding: 0 .5px; }
-  .matrice tbody td.resultat { display: block; grid-row: 1; grid-column: 25 / 49; height: auto; padding: 0; line-height: 2.25rem; text-align: right; }
+/* Ouverture */
+.ouverture { position: relative; isolation: isolate; overflow: hidden; background: var(--color-nuit); padding: 2rem 0 20rem; }
+.scene { position: absolute; inset: 0; z-index: -1; }
+.scene img, .scene canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.scene img { object-fit: cover; object-position: 100% 50%; }
+.scene canvas { transition: opacity .9s; }
+.scene .voile { position: absolute; inset: 0; background: linear-gradient(0deg, var(--color-nuit), transparent 5rem), linear-gradient(180deg, rgb(28 6 9 / .82) calc(100% - 21rem), transparent calc(100% - 16rem)); }
+.scene .place { position: absolute; right: 9%; bottom: 2.75rem; width: 10.5rem; height: 14.8rem; }
+@media (width < 64rem) { .scene img { object-position: 50% 100%; } }
+@media (width >= 64rem) {
+  .ouverture { display: grid; align-items: center; min-height: max(41rem, min(56rem, 100svh - 10.5rem)); padding: 2.5rem 0; }
+  .scene .voile { background: linear-gradient(0deg, var(--color-nuit), transparent 20%), linear-gradient(90deg, rgb(28 6 9 / .86) 48%, transparent 70%); }
+  .scene .place { right: 9%; bottom: auto; top: calc(50% - 11.5rem); width: 16.3rem; height: 23rem; }
 }
 
-.cible { background: var(--color-safran); box-shadow: 0 0 0 5px var(--color-safran); }
-.cible-fin { background: transparent; box-shadow: 0 0 0 5px transparent; transition: background 1.2s, box-shadow 1.2s; }
+/* Une petite feuille par contexte : pleine, cernée, tiretée ou réduite à un trait, la forme suffit à les distinguer. */
+.f { display: block; width: .8rem; height: 1.1rem; border: 2px solid var(--color-ambre); }
+.f-stage { background: var(--color-ambre); }
+.f-cours { border-style: dashed; border-width: 1.5px; }
+.f-formation { border-width: 0 0 3px; border-color: var(--color-brume); }
+[aria-pressed="true"] .f { border-color: var(--color-encre); }
+[aria-pressed="true"] .f-stage { background: var(--color-encre); }
+
+/* La feuille éclairée : le résultat d'une recherche */
+.feuille { background: var(--color-papier); color: var(--color-encre); box-shadow: 0 0 7rem rgb(255 180 105 / .3); }
+.surligne { background: var(--color-ambre); color: var(--color-encre); box-decoration-break: clone; -webkit-box-decoration-break: clone; padding: .05em .15em; margin: 0 -.15em; }
+
+.cible { background: var(--color-ambre); color: var(--color-encre); box-shadow: 0 0 0 6px var(--color-ambre); }
+.cible-fin { background: transparent; box-shadow: 0 0 0 6px transparent; transition: background 1.2s, box-shadow 1.2s; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, ::before, ::after { transition: none !important; animation: none !important; }
 }
-@media print { .sans-impression { display: none; } }
+@media print { .sans-impression, .scene { display: none; } }
